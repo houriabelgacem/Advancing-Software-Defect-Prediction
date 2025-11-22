@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Learning Interface</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='interface.css') }}?v=1">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{{ url_for('static', filename='func.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="sidebar">
+            <div class="main-menu">
+                <i class="fas fa-home"></i>
+                <h2>Main Menu</h2>
+            </div>
+            <nav>
+                <ul>
+                    <button id="uploadDataSidebar" class="scrollTo" data-target="data_uploaded"><i
+                            class="fas fa-file-download"></i> Upload Data</button>
+
+                    <button id="trainModel" class="scrollTo" data-target="train_model"><i class="fas fa-play"></i> Train
+                        Model</button>
+                    <button id="testInstance" class="scrollTo" data-target="test_instance"><i class="fas fa-cog"></i>
+                        Test Instance</button>
+
+                </ul>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <div class="results-section" id="data_uploaded" style="border: 3px dotted #FFB4B4;">
+                <header>Data</header>
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="file-input-wrapper">
+
+                        <img src="{{ url_for('static', filename='skyupl.png') }}" alt="Upload Icon">
+                        <input type="file" name="file" id="file" accept=".csv, .xlsx, .xls">
+                    </div>
+                    <button type="submit" style="display: none;"></button>
+                </form>
+                <div id="dataVisualizationArea" class="data-table"></div>
+                <div id="paginationControls"></div>
+            </div>
+
+            <div class="results-section" id="train_model">
+                <header>Train Model</header>
+                <div class="checkbox-container-wrapper">
+                    <div class="checkbox-container">
+                        <legend>
+                            <h2>Techniques</h2>
+                        </legend>
+                        <label><input type="checkbox" name="technique" value="SMOTE"> SMOTE</label><br>
+                        <label><input type="checkbox" name="technique" value="RandomUnderSampler">
+                            RandomUnderSampler</label><br>
+                        <label><input type="checkbox" name="technique" value="SMOTEENN"> SMOTEENN</label><br>
+                    </div>
+
+                    <div class="checkbox-container">
+                        <legend>
+                            <h2>Classifiers</h2>
+                        </legend>
+                        <label><input type="checkbox" name="classifier" value="Random Forest"> Random Forest</label><br>
+                        <label><input type="checkbox" name="classifier" value="Decision Tree"> Decision Tree</label><br>
+                        <label><input type="checkbox" name="classifier" value="AdaBoost"> AdaBoost</label><br>
+                        <label><input type="checkbox" name="classifier" value="Naive Bayes"> Naive Bayes</label><br>
+                    </div>
+                </div>
+                <div class="train-container">
+                    <form id="" enctype="multipart/form-data">
+                        <label for="trainSizePercentage">%:</label>
+                        <input type="number" id="trainSizePercentage" name="trainSizePercentage" min="1" max="100"
+                            required>
+                    </form>
+                </div>
+                <div id="evaluationResults"></div>
+                <div id="histograms"></div>
+                <div id="bestClassifierContainer">
+                    <h2>Best Classifier</h2>
+                    <p id="bestClassifier"></p>
+                </div>
+                <div id="bestTechniqueContainer">
+                    <h2>Best Technique</h2>
+                    <p id="bestTechnique"></p>
+                </div>
+
+            </div>
+
+            <div class="results-section" id="test_instance">
+                <header>Test Instance</header>
+                <div id="predictionResults"></div>
+                <div id="testResult"></div>
+                <div id="roc_curve"></div>
+            </div>
+
+            <div id="metricsResults"></div>
+        </div>
+    </div>
+    </div>
+
+</body>
+
+</html>
